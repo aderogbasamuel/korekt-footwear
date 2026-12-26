@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import { type Product, naira, categoryName, discountPercent, productImage } from '../lib/site';
+
+interface Props { product: Product; eager?: boolean }
+const { product: p, eager = false } = Astro.props;
+const off = discountPercent(p);
+const soldOut = p.sizes.every((s) => !s.inStock);
+---
+<article class="card" data-category={p.category} data-price={p.price} data-name={p.name.toLowerCase()}>
+  <a href={`/product/${p.slug}/`} class="card-link">
+    <div class="card-media">
+      <Image
+        src={productImage(p.images[0], p.name)}
+        alt={`${p.name}, ${categoryName(p.category).toLowerCase()} by Korekt`}
+        widths={[240, 360, 480]}
+        sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+        format="webp"
+        quality={70}
+        loading={eager ? 'eager' : 'lazy'}
+      />
+      <div class="badges">
+        {p.isNew && <span class="badge badge-yellow">New</span>}
+        {off && <span class="badge badge-black">-{off}%</span>}
+        {soldOut && <span class="badge badge-grey">Sold out</span>}
+      </div>
+    </div>
+    <div class="card-body">
+      <p class="card-cat">{categoryName(p.category)}</p>
+      <h3 class="card-title">{p.name}</h3>
+      <p class="price">
+        <span class="price-now">{naira(p.price)}</span>
+        {off && <s class="price-old">{naira(p.oldPrice!)}</s>}
+      </p>
+    </div>
+  </a>
+</article>

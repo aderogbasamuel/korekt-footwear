@@ -1,0 +1,45 @@
+---
+import Icon from './Icon.astro';
+import { settings, social, categories, whatsappLink } from '../lib/site';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <img src="/logo/korekt-icon.svg" alt="Korekt Footwear logo" width="56" height="56" loading="lazy" />
+      <p class="footer-tagline">{settings.tagline}</p>
+      <p class="muted">Everyday men's shoes from {settings.city}.</p>
+    </div>
+
+    <div>
+      <h2 class="footer-h">Shop</h2>
+      <ul class="footer-links">
+        <li><a href="/shop/">All shoes</a></li>
+        {categories.map((c) => <li><a href={`/shop/?category=${c.slug}`}>{c.name}</a></li>)}
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="footer-h">Help</h2>
+      <ul class="footer-links">
+        <li><a href="/about/">About Korekt</a></li>
+        <li><a href="/delivery/">Delivery &amp; returns</a></li>
+        <li><a href="/contact/">Contact &amp; FAQ</a></li>
+        <li><a href={whatsappLink()} target="_blank" rel="noopener">Chat on WhatsApp</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="footer-h">Follow us</h2>
+      <ul class="social-row">
+        <li><a href={social.instagram} target="_blank" rel="noopener" aria-label="Korekt on Instagram"><Icon name="instagram" /></a></li>
+        <li><a href={social.x} target="_blank" rel="noopener" aria-label="Korekt on X"><Icon name="x" /></a></li>
+        <li><a href={social.tiktok} target="_blank" rel="noopener" aria-label="Korekt on TikTok"><Icon name="tiktok" /></a></li>
+      </ul>
+      <p class="muted small"><a href={`mailto:${settings.email}`}>{settings.email}</a></p>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© {year} {settings.brandName}. All rights reserved.</p>
+  </div>
+</footer>

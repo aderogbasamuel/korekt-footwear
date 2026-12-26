@@ -1,0 +1,164 @@
+---
+import Base from '../layouts/Base.astro';
+import ProductCard from '../components/ProductCard.astro';
+import Icon from '../components/Icon.astro';
+import SectionHead from '../components/SectionHead.astro';
+import { products, categories, shapes, settings, social, whatsappLink } from '../lib/site';
+import reviews from '../data/reviews.json';
+
+// New arrivals: products marked "isNew": true, topped up with "featured" ones if fewer than 4.
+// Shows 8 if there are at least 8, otherwise 4, so the grid rows are always full.
+let newArrivals = products.filter((p) => p.isNew);
+if (newArrivals.length < 4) newArrivals = [...newArrivals, ...products.filter((p) => !p.isNew && p.featured)];
+newArrivals = newArrivals.slice(0, newArrivals.length >= 8 ? 8 : 4);
+
+const steps = [
+  { title: 'Pick your shoe', text: 'Browse the shop and find the pair wey you like.' },
+  { title: 'Send your size on WhatsApp', text: 'Tap "Order on WhatsApp". Your shoe and size are already in the message.' },
+  { title: 'Pay or confirm delivery', text: 'Pay by transfer, or confirm pay on delivery if it is available in your area.' },
+  { title: 'Receive your shoes', text: 'We deliver to you. Step out korekt.' },
+];
+
+// DRAFT COPY: edit these three points to match how you actually work.
+const whyPoints = [
+  { title: 'Quality you can trust', text: 'We check every pair before it leaves us. If e no korekt, we no go send am.' },
+  { title: 'Fair prices', text: 'Good shoes should not finish your allowance or your salary. Prices are clear on every product.' },
+  { title: 'Fast delivery', text: 'Delivery around Lagos and to other states. Times and fees are on the Delivery page.' },
+];
+---
+<Base
+  fullTitle
+  title="Korekt Footwear | Men's shoes in Lagos: sneakers, slides, loafers & boots"
+  description="Korekt shoes for korekt guys. Shop men's sneakers, slides, palms, loafers, boots and sandals in Lagos, Nigeria. Pick your size and order on WhatsApp."
+>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span> Korekt Footwear · {settings.city}</p>
+        <h1 class="hero-title">Korekt shoes for <span class="hl">korekt guys.</span></h1>
+        <p class="hero-sub">Shoes wey go carry you from campus to office. Sneakers, slides, loafers, boots and sandals, ordered in one WhatsApp message.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-yellow btn-lg" href="/shop/">Shop now <Icon name="arrow" size={18} /></a>
+          <a class="btn btn-outline-light btn-lg" href={whatsappLink('Hi Korekt, I want to order a pair of shoes.')} target="_blank" rel="noopener">
+            <Icon name="whatsapp" size={18} /> Order on WhatsApp
+          </a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 260 260" class="hero-mark">
+          <circle cx="130" cy="130" r="128" fill="none" stroke="#F5C518" stroke-width="3" stroke-dasharray="4 10" />
+          <circle cx="130" cy="130" r="104" fill="#F5C518" />
+          <circle cx="130" cy="130" r="78" fill="#111111" />
+          <line x1="108" y1="92" x2="108" y2="168" stroke="#F5C518" stroke-width="16" />
+          <line x1="116" y1="132" x2="150" y2="92" stroke="#F5C518" stroke-width="15" stroke-linecap="round" />
+          <path class="hero-check" d="M116 132 L138 160 L176 100" fill="none" stroke="#FFFFFF" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORY STRIP -->
+  <div class="strip" aria-hidden="true">
+    <div class="strip-track">
+      {[0, 1].map(() => categories.map((c) => <span>{c.name} <Icon name="check" size={16} /></span>))}
+    </div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <section class="section">
+    <div class="container">
+      <SectionHead num="01" label="Categories" title="Wetin you" highlight="dey find?" sub="Five categories, from campus kicks to Monday-morning loafers." />
+      <ul class="cat-grid">
+        {categories.map((c) => (
+          <li>
+            <a class="cat-tile" href={`/shop/?category=${c.slug}`}>
+              <svg viewBox="40 90 330 210" class="cat-shape" aria-hidden="true" fill="currentColor" set:html={shapes[c.shape]} />
+              <span class="cat-name">{c.name}</span>
+              <span class="cat-go" aria-hidden="true"><Icon name="arrow" size={18} /></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- NEW ARRIVALS -->
+  <section class="section section-tint">
+    <div class="container">
+      <SectionHead num="02" label="New arrivals" title="Fresh" highlight="drops." sub="Just landed. Pick your size and order on WhatsApp." link={{ href: '/shop/', label: 'See all shoes' }} />
+      <div class="product-grid">
+        {newArrivals.map((p, i) => <ProductCard product={p} eager={i < 2} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY KOREKT -->
+  <section class="section section-dark">
+    <div class="container">
+      <SectionHead dark num="03" label="Why Korekt" title="We no dey do" highlight="wahala." />
+      <ul class="why-grid">
+        {whyPoints.map((w) => (
+          <li class="why-item">
+            <span class="why-icon"><Icon name="check" size={22} /></span>
+            <h3 class="h3">{w.title}</h3>
+            <p>{w.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- HOW TO ORDER -->
+  <section class="section">
+    <div class="container">
+      <SectionHead num="04" label="How to order" title="Four steps." highlight="No stress." sub="No account, no checkout. Just you, your size and a WhatsApp message." />
+      <ol class="steps">
+        {steps.map((s, i) => (
+          <li class="step">
+            <span class="step-num">{i + 1}</span>
+            <div>
+              <h3 class="h3">{s.title}</h3>
+              <p>{s.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div class="center mt">
+        <a class="btn btn-black btn-lg" href="/shop/">Pick your shoe <Icon name="arrow" size={18} /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS
+       PLACEHOLDER: these are NOT real reviews. Replace them in src/data/reviews.json
+       with real customer words (and set "placeholder" to false) before you launch. -->
+  <section class="section section-tint">
+    <div class="container">
+      <SectionHead num="05" label="Reviews" title="Wetin our guys" highlight="dey talk." />
+      <ul class="review-grid">
+        {reviews.map((r) => (
+          <li class="review">
+            {r.placeholder && <span class="badge badge-yellow">Placeholder</span>}
+            <blockquote>{r.quote}</blockquote>
+            <p class="review-by"><strong>{r.name}</strong> · {r.detail}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- SOCIAL -->
+  <section class="section social-cta">
+    <div class="container center">
+      <p class="social-tag">@{settings.instagram}</p>
+      <h2 class="social-title">Join the korekt guys online.</h2>
+      <p class="lead">New drops, styling ideas and restocks land on our socials first.</p>
+      <ul class="social-buttons">
+        <li><a class="btn btn-black" href={social.instagram} target="_blank" rel="noopener"><Icon name="instagram" size={18} /> Instagram</a></li>
+        <li><a class="btn btn-black" href={social.x} target="_blank" rel="noopener"><Icon name="x" size={16} /> X</a></li>
+        <li><a class="btn btn-black" href={social.tiktok} target="_blank" rel="noopener"><Icon name="tiktok" size={18} /> TikTok</a></li>
+      </ul>
+    </div>
+  </section>
+</Base>

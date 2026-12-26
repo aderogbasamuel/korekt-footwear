@@ -1,0 +1,204 @@
+[
+  {
+    "id": "KF001",
+    "name": "Campus Runner",
+    "slug": "campus-runner",
+    "category": "sneakers",
+    "price": 28000,
+    "oldPrice": 32000,
+    "description": "A light, cushioned everyday sneaker. Easy to clean, easy to style: wear it to lectures, the gym or a hangout.",
+    "sizes": [
+      { "size": 40, "inStock": true },
+      { "size": 41, "inStock": true },
+      { "size": 42, "inStock": true },
+      { "size": 43, "inStock": false },
+      { "size": 44, "inStock": true },
+      { "size": 45, "inStock": true },
+      { "size": 46, "inStock": false }
+    ],
+    "images": ["campus-runner-1.jpg", "campus-runner-2.jpg", "campus-runner-3.jpg"],
+    "isNew": true,
+    "featured": true
+  },
+  {
+    "id": "KF002",
+    "name": "Street Classic Low",
+    "slug": "street-classic-low",
+    "category": "sneakers",
+    "price": 25000,
+    "description": "A clean low-top sneaker that goes with jeans, chinos or shorts. A simple shoe you will reach for every day.",
+    "sizes": [
+      { "size": 40, "inStock": true },
+      { "size": 41, "inStock": true },
+      { "size": 42, "inStock": true },
+      { "size": 43, "inStock": true },
+      { "size": 44, "inStock": true },
+      { "size": 45, "inStock": false },
+      { "size": 46, "inStock": false }
+    ],
+    "images": ["street-classic-low-1.jpg", "street-classic-low-2.jpg", "street-classic-low-3.jpg"],
+    "isNew": true,
+    "featured": false
+  },
+  {
+    "id": "KF003",
+    "name": "Everyday Knit Sneaker",
+    "slug": "everyday-knit-sneaker",
+    "category": "sneakers",
+    "price": 22500,
+    "description": "A breathable knit upper that keeps your feet cool in Lagos heat. Slip-on feel with laces for a secure fit.",
+    "sizes": [
+      { "size": 40, "inStock": false },
+      { "size": 41, "inStock": true },
+      { "size": 42, "inStock": true },
+      { "size": 43, "inStock": true },
+      { "size": 44, "inStock": true },
+      { "size": 45, "inStock": true },
+      { "size": 46, "inStock": true }
+    ],
+    "images": ["everyday-knit-1.jpg", "everyday-knit-2.jpg", "everyday-knit-3.jpg"],
+    "isNew": false,
+    "featured": false
+  },
+  {
+    "id": "KF004",
+    "name": "Chill Slides",
+    "slug": "chill-slides",
+    "category": "slides-palms",
+    "price": 9500,
+    "description": "Soft, comfortable slides for the hostel, the house or a quick run to the shop.",
+    "sizes": [
+      { "size": 40, "inStock": true },
+      { "size": 41, "inStock": true },
+      { "size": 42, "inStock": true },
+      { "size": 43, "inStock": true },
+      { "size": 44, "inStock": true },
+      { "size": 45, "inStock": true },
+      { "size": 46, "inStock": true }
+    ],
+    "images": ["chill-slides-1.jpg", "chill-slides-2.jpg", "chill-slides-3.jpg"],
+    "isNew": true,
+    "featured": false
+  },
+  {
+    "id": "KF005",
+    "name": "Leather Palm",
+    "slug": "leather-palm",
+    "category": "slides-palms",
+    "price": 14000,
+    "description": "A classic leather palm, smart enough for a Friday outfit and relaxed enough for the weekend.",
+    "sizes": [
+      { "size": 40, "inStock": true },
+      { "size": 41, "inStock": false },
+      { "size": 42, "inStock": true },
+      { "size": 43, "inStock": true },
+      { "size": 44, "inStock": true },
+      { "size": 45, "inStock": false },
+      { "size": 46, "inStock": true }
+    ],
+    "images": ["leather-palm-1.jpg", "leather-palm-2.jpg", "leather-palm-3.jpg"],
+    "isNew": false,
+    "featured": true
+  },
+  {
+    "id": "KF006",
+    "name": "Boss Penny Loafer",
+    "slug": "boss-penny-loafer",
+    "category": "corporate-loafers",
+    "price": 35000,
+    "description": "A sharp penny loafer for the office, interviews and owambe. Wear it with or without socks.",
+    "sizes": [
+      { "size": 40, "inStock": true },
+      { "size": 41, "inStock": true },
+      { "size": 42, "inStock": true },
+      { "size": 43, "inStock": true },
+      { "size": 44, "inStock": false },
+      { "size": 45, "inStock": true },
+      { "size": 46, "inStock": true }
+    ],
+    "images": ["boss-penny-loafer-1.jpg", "boss-penny-loafer-2.jpg", "boss-penny-loafer-3.jpg"],
+    "isNew": true,
+    "featured": true
+  },
+  {
+    "id": "KF007",
+    "name": "Office Oxford",
+    "slug": "office-oxford",
+    "category": "corporate-loafers",
+    "price": 38000,
+    "oldPrice": 42000,
+    "description": "A classic lace-up Oxford for corporate days. Pairs well with a suit or smart trousers.",
+    "sizes": [
+      { "size": 40, "inStock": false },
+      { "size": 41, "inStock": true },
+      { "size": 42, "inStock": true },
+      { "size": 43, "inStock": true },
+      { "size": 44, "inStock": true },
+      { "size": 45, "inStock": true },
+      { "size": 46, "inStock": false }
+    ],
+    "images": ["office-oxford-1.jpg", "office-oxford-2.jpg", "office-oxford-3.jpg"],
+    "isNew": false,
+    "featured": false
+  },
+  {
+    "id": "KF008",
+    "name": "Chelsea Suede Boot",
+    "slug": "chelsea-suede-boot",
+    "category": "boots",
+    "price": 45000,
+    "description": "A suede Chelsea boot with elastic sides, so it slips on and off easily. Dress it up or down.",
+    "sizes": [
+      { "size": 40, "inStock": true },
+      { "size": 41, "inStock": true },
+      { "size": 42, "inStock": true },
+      { "size": 43, "inStock": true },
+      { "size": 44, "inStock": true },
+      { "size": 45, "inStock": false },
+      { "size": 46, "inStock": false }
+    ],
+    "images": ["chelsea-suede-boot-1.jpg", "chelsea-suede-boot-2.jpg", "chelsea-suede-boot-3.jpg"],
+    "isNew": true,
+    "featured": true
+  },
+  {
+    "id": "KF009",
+    "name": "Desert Lace-Up Boot",
+    "slug": "desert-lace-up-boot",
+    "category": "boots",
+    "price": 40000,
+    "description": "A rugged lace-up ankle boot with a grippy sole. Made for rainy season and long days out.",
+    "sizes": [
+      { "size": 40, "inStock": true },
+      { "size": 41, "inStock": true },
+      { "size": 42, "inStock": false },
+      { "size": 43, "inStock": true },
+      { "size": 44, "inStock": true },
+      { "size": 45, "inStock": true },
+      { "size": 46, "inStock": true }
+    ],
+    "images": ["desert-lace-up-boot-1.jpg", "desert-lace-up-boot-2.jpg", "desert-lace-up-boot-3.jpg"],
+    "isNew": false,
+    "featured": false
+  },
+  {
+    "id": "KF010",
+    "name": "Weekend Strap Sandal",
+    "slug": "weekend-strap-sandal",
+    "category": "sandals",
+    "price": 16000,
+    "description": "An open strap sandal with an ankle strap that holds your foot in place. Cool and easy for the weekend.",
+    "sizes": [
+      { "size": 40, "inStock": true },
+      { "size": 41, "inStock": true },
+      { "size": 42, "inStock": true },
+      { "size": 43, "inStock": true },
+      { "size": 44, "inStock": true },
+      { "size": 45, "inStock": true },
+      { "size": 46, "inStock": false }
+    ],
+    "images": ["weekend-strap-sandal-1.jpg", "weekend-strap-sandal-2.jpg", "weekend-strap-sandal-3.jpg"],
+    "isNew": true,
+    "featured": false
+  }
+]

@@ -1,0 +1,28 @@
+---
+// Section heading: numbered tag + label on a rule line, big title with a yellow
+// "highlighter" on the punchline words, optional subline and link.
+import Icon from './Icon.astro';
+
+interface Props {
+  num?: string;          // e.g. "01"
+  label: string;         // small label, e.g. "Categories"
+  title: string;         // first part of the title
+  highlight?: string;    // punchline words that get the yellow marker
+  sub?: string;          // short line under the title
+  link?: { href: string; label: string };
+  dark?: boolean;        // use on black sections
+}
+const { num, label, title, highlight, sub, link, dark = false } = Astro.props;
+---
+<header class:list={['sh', { 'sh-dark': dark }]}>
+  <div class="sh-top">
+    {num && <span class="sh-num" aria-hidden="true">{num}</span>}
+    <span class="sh-label">{label}</span>
+    <span class="sh-rule" aria-hidden="true"></span>
+    {link && <a class="sh-link" href={link.href}>{link.label} <Icon name="arrow" size={16} /></a>}
+  </div>
+  <h2 class="sh-title">
+    {title}{highlight && <> <span class="sh-mark">{highlight}</span></>}
+  </h2>
+  {sub && <p class="sh-sub">{sub}</p>}
+</header>

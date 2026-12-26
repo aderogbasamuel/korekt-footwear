@@ -1,0 +1,20 @@
+[
+  {
+    "placeholder": true,
+    "quote": "PLACEHOLDER: replace with a real customer review. Example of the length that fits: \"Ordered on WhatsApp, got my size, the shoe fit well.\"",
+    "name": "Customer name",
+    "detail": "Area, e.g. Yaba"
+  },
+  {
+    "placeholder": true,
+    "quote": "PLACEHOLDER: replace with a real customer review. Keep it to one or two short lines in the customer's own words.",
+    "name": "Customer name",
+    "detail": "Area, e.g. Lekki"
+  },
+  {
+    "placeholder": true,
+    "quote": "PLACEHOLDER: replace with a real customer review. Ask happy customers on WhatsApp if you can share their words here.",
+    "name": "Customer name",
+    "detail": "Area, e.g. Ikeja"
+  }
+]

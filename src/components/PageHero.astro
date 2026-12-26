@@ -1,0 +1,12 @@
+---
+// Black banner at the top of inner pages (Shop, About, Delivery, Contact).
+import SectionHead from './SectionHead.astro';
+
+interface Props { label: string; title: string; highlight?: string; sub?: string }
+const { label, title, highlight, sub } = Astro.props;
+---
+<section class="page-hero">
+  <div class="container">
+    <SectionHead dark as="h1" label={label} title={title} highlight={highlight} sub={sub} />
+  </div>
+</section>

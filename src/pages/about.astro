@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { whatsappLink } from '../lib/site';
+---
+<Base
+  title="About Korekt: everyday men's shoes from Lagos"
+  description="Korekt Footwear is a Lagos shoe brand for students and young working men. From the pidgin 'korekt guy': solid, legit, stylish. Read our story."
+>
+  <PageHero label="About" title="Shoes for the" highlight="korekt guy." sub="Who we are, and what the name means." />
+
+  <section class="section">
+    <div class="container about">
+      <!-- DRAFT: edit this story in your own words before launch. -->
+      <div class="prose">
+        <p class="prose-lead">Korekt started with a simple idea: every guy deserves shoes he can trust, at a price that makes sense.</p>
+        <p>
+          In Lagos, buying shoes can feel like a gamble. The picture no match the real thing, the size no fit,
+          and the seller no dey pick call. We started Korekt Footwear to fix that: clear photos, clear prices,
+          and a real person on WhatsApp to help you get the right pair.
+        </p>
+        <p>
+          The name comes from pidgin. When we call someone a "korekt guy", we mean he's solid, legit and stylish.
+          That's the standard for every pair we sell: shoes you can wear to lectures, to the office and to the
+          weekend hangout, from sneakers and slides to loafers and boots.
+        </p>
+        <p>
+          We're a young Lagos brand, building one happy customer at a time. Pick your shoe, send your size,
+          and step out korekt. Na so we dey do am.
+        </p>
+      </div>
+
+      <aside class="define" aria-label="What korekt means">
+        <p class="define-word">korekt</p>
+        <p class="define-meta">/kə-ˈrekt/ · Nigerian pidgin · adjective</p>
+        <ol class="define-list">
+          <li><strong>Solid.</strong> Built to last, no shortcuts.</li>
+          <li><strong>Legit.</strong> Real, honest, does what it says.</li>
+          <li><strong>Stylish.</strong> Sharp enough to turn heads.</li>
+        </ol>
+        <p class="define-use">"Guy, your shoe dey <span class="sh-mark">korekt</span>."</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section-dark">
+    <div class="container center cta-band">
+      <h2 class="sh-title">Ready to step out <span class="hl">korekt?</span></h2>
+      <div class="hero-ctas cta-center">
+        <a class="btn btn-yellow btn-lg" href="/shop/">Shop now <Icon name="arrow" size={18} /></a>
+        <a class="btn btn-outline-light btn-lg" href={whatsappLink('Hi Korekt, I want to order a pair of shoes.')} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} /> Chat on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</Base>

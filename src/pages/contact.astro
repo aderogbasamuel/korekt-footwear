@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Icon from '../components/Icon.astro';
+import { settings, social, whatsappLink } from '../lib/site';
+
+// FAQ: answers with [brackets] are placeholders to fill in.
+const faqs = [
+  {
+    q: 'What size should I order?',
+    a: 'Our sizes are EU sizes, 40 to 46. If you are not sure, send us your usual size and the shoe you want on WhatsApp, and we will help you pick.',
+  },
+  {
+    q: 'How long does delivery take?',
+    a: 'Lagos: <span class="ph">[e.g. 1–2 working days]</span>. Other states: <span class="ph">[e.g. 2–5 working days]</span>. See <a href="/delivery/">Delivery &amp; returns</a> for fees.',
+  },
+  {
+    q: 'How do I pay?',
+    a: 'By bank transfer (we send the details on WhatsApp), or pay on delivery in selected areas: <span class="ph">[list areas]</span>.',
+  },
+  {
+    q: 'Can I exchange my shoes?',
+    a: 'Yes, within <span class="ph">[__ days]</span> if the shoes are <span class="ph">[unworn and in the original box]</span>. Message us on WhatsApp to arrange it. Full details on <a href="/delivery/">Delivery &amp; returns</a>.',
+  },
+];
+---
+<Base
+  title="Contact Korekt Footwear: WhatsApp, phone & socials"
+  description="Talk to Korekt Footwear on WhatsApp, by phone or email, or follow us on Instagram, X and TikTok. Answers to common questions about sizes, delivery, payment and exchanges."
+>
+  <PageHero label="Contact" title="Holla at" highlight="us." sub="WhatsApp is the fastest way to reach us." />
+
+  <section class="section">
+    <div class="container contact">
+      <a class="contact-wa" href={whatsappLink('Hi Korekt, I have a question.')} target="_blank" rel="noopener">
+        <span class="contact-wa-icon"><Icon name="whatsapp" size={30} /></span>
+        <span>
+          <span class="contact-wa-title">Chat on WhatsApp</span>
+          <span class="contact-wa-sub">{settings.phoneDisplay}</span>
+        </span>
+        <Icon name="arrow" size={22} class="contact-wa-arrow" />
+      </a>
+
+      <ul class="contact-list">
+        <li>
+          <span class="contact-label">Phone</span>
+          <a href={`tel:+${settings.whatsappNumber}`}>{settings.phoneDisplay}</a>
+        </li>
+        <li>
+          <span class="contact-label">Email</span>
+          <a href={`mailto:${settings.email}`}>{settings.email}</a>
+        </li>
+        <li>
+          <span class="contact-label">Hours</span>
+          <span class="ph">[e.g. Mon–Sat, 9am–7pm]</span>
+        </li>
+        <li>
+          <span class="contact-label">Socials</span>
+          <span class="contact-socials">
+            <a href={social.instagram} target="_blank" rel="noopener"><Icon name="instagram" size={18} /> Instagram</a>
+            <a href={social.x} target="_blank" rel="noopener"><Icon name="x" size={16} /> X</a>
+            <a href={social.tiktok} target="_blank" rel="noopener"><Icon name="tiktok" size={18} /> TikTok</a>
+          </span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-tint">
+    <div class="container">
+      <SectionHead label="FAQ" title="Questions wey people" highlight="dey ask." />
+      <div class="faq">
+        {faqs.map((f) => (
+          <details class="faq-item">
+            <summary>{f.q}<span class="faq-plus" aria-hidden="true"></span></summary>
+            <p set:html={f.a} />
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

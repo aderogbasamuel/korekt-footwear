@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { whatsappLink } from '../lib/site';
+
+// PLACEHOLDERS: every [bracketed] detail below must be filled in before launch.
+// Search this file for class="ph" to find them all.
+---
+<Base
+  title="Delivery, payment & exchanges"
+  description="How Korekt Footwear delivers in Lagos and nationwide across Nigeria, how to pay (bank transfer or pay on delivery in selected areas), and our exchange policy."
+>
+  <PageHero label="Delivery & returns" title="How we" highlight="deliver." sub="Delivery, payment and exchanges, in plain words." />
+
+  <section class="section">
+    <div class="container">
+      <p class="ph-note"><strong>Note for the owner:</strong> details in [brackets] are placeholders. Fill them in before launch.</p>
+
+      <div class="info-grid">
+        <article class="info-card">
+          <span class="info-num">01</span>
+          <h2 class="h3">Lagos delivery</h2>
+          <dl class="facts">
+            <dt>Areas</dt><dd><span class="ph">[e.g. all of Lagos mainland and island]</span></dd>
+            <dt>Fee</dt><dd><span class="ph">[₦____ mainland / ₦____ island]</span></dd>
+            <dt>Time</dt><dd><span class="ph">[e.g. 1–2 working days after payment]</span></dd>
+            <dt>Order cut-off</dt><dd><span class="ph">[e.g. orders before 2pm go out same day]</span></dd>
+          </dl>
+        </article>
+
+        <article class="info-card">
+          <span class="info-num">02</span>
+          <h2 class="h3">Nationwide delivery</h2>
+          <dl class="facts">
+            <dt>How we send</dt><dd><span class="ph">[courier or park name]</span></dd>
+            <dt>Fee</dt><dd><span class="ph">[₦____, depends on your state]</span></dd>
+            <dt>Time</dt><dd><span class="ph">[e.g. 2–5 working days]</span></dd>
+            <dt>Tracking</dt><dd><span class="ph">[e.g. we send your waybill number on WhatsApp]</span></dd>
+          </dl>
+        </article>
+
+        <article class="info-card">
+          <span class="info-num">03</span>
+          <h2 class="h3">Payment</h2>
+          <dl class="facts">
+            <dt>Bank transfer</dt><dd>We send our account details on WhatsApp when you order. <span class="ph">[confirm the account name customers should expect to see]</span></dd>
+            <dt>Pay on delivery</dt><dd>Available in selected areas: <span class="ph">[list areas]</span></dd>
+            <dt>Confirmation</dt><dd><span class="ph">[e.g. send your payment receipt on WhatsApp]</span></dd>
+          </dl>
+        </article>
+
+        <article class="info-card">
+          <span class="info-num">04</span>
+          <h2 class="h3">Exchanges</h2>
+          <dl class="facts">
+            <dt>Window</dt><dd><span class="ph">[__ days]</span> after you receive your order.</dd>
+            <dt>Condition</dt><dd><span class="ph">[e.g. unworn, clean, in the original box]</span></dd>
+            <dt>Delivery cost</dt><dd><span class="ph">[who pays delivery for an exchange]</span></dd>
+            <dt>Refunds</dt><dd><span class="ph">[your refund policy, e.g. exchange or store credit only]</span></dd>
+            <dt>How</dt><dd>Message us on WhatsApp with your order details and the size you want.</dd>
+          </dl>
+        </article>
+      </div>
+
+      <div class="center mt">
+        <a class="btn btn-black btn-lg" href={whatsappLink('Hi Korekt, I have a question about delivery.')} target="_blank" rel="noopener">
+          <Icon name="whatsapp" size={18} /> Ask about delivery
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>

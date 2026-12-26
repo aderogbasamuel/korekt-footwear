@@ -32,6 +32,27 @@ export const categories = [
   { slug: 'sandals', name: 'Sandals', shape: 'sandal' },
 ] as const;
 
+// Check products.json for common mistakes, so the build stops with a clear message
+// (and the old site stays online) instead of publishing a broken page.
+{
+  const seen = new Set<string>();
+  const validCats = categories.map((c) => c.slug as string);
+  for (const p of products) {
+    const where = `products.json, product "${p.name ?? p.id ?? '?'}"`;
+    if (!p.id || !p.name || !p.slug) throw new Error(`${where}: every product needs "id", "name" and "slug".`);
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(p.slug)) throw new Error(`${where}: slug "${p.slug}" must use lowercase letters, numbers and dashes only.`);
+    if (!validCats.includes(p.category)) throw new Error(`${where}: category "${p.category}" must be one of: ${validCats.join(', ')}.`);
+    if (typeof p.price !== 'number') throw new Error(`${where}: price must be a number with no ₦ sign or commas, e.g. 25000.`);
+    if (p.oldPrice !== undefined && typeof p.oldPrice !== 'number') throw new Error(`${where}: oldPrice must be a number, e.g. 28000 (or delete the line).`);
+    if (!Array.isArray(p.sizes) || p.sizes.length === 0) throw new Error(`${where}: add at least one size.`);
+    if (!Array.isArray(p.images) || p.images.length === 0) throw new Error(`${where}: add at least one photo in "images".`);
+    for (const key of [`id:${p.id}`, `slug:${p.slug}`]) {
+      if (seen.has(key)) throw new Error(`${where}: another product already uses ${key.replace(':', ' "')}". Each product needs its own.`);
+      seen.add(key);
+    }
+  }
+}
+
 export function categoryName(slug: string): string {
   return categories.find((c) => c.slug === slug)?.name ?? slug;
 }

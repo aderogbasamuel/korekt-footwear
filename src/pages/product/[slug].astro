@@ -1,0 +1,197 @@
+---
+// One page per product, built automatically from src/data/products.json.
+import { Image, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import Icon from '../../components/Icon.astro';
+import {
+  products, settings, naira, categoryName, discountPercent, productImage, whatsappLink, type Product,
+} from '../../lib/site';
+
+export function getStaticPaths() {
+  return products.map((p) => ({ params: { slug: p.slug }, props: { product: p } }));
+}
+
+const { product: p } = Astro.props as { product: Product };
+const off = discountPercent(p);
+const inStock = p.sizes.some((s) => s.inStock);
+const images = p.images.map((f) => productImage(f, p.name));
+const catName = categoryName(p.category);
+const pageUrl = new URL(`/product/${p.slug}/`, settings.siteUrl).href;
+
+// "You may also like": others from the same category first, topped up with other shoes to make 4.
+const sameCat = products.filter((x) => x.category === p.category && x.slug !== p.slug);
+const others = products.filter((x) => x.category !== p.category).sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
+const related = [...sameCat, ...others].slice(0, 4);
+
+// Share image (JPG works best in WhatsApp previews) and structured data for Google.
+const shareImg = await getImage({ src: images[0], width: 1200, format: 'jpg', quality: 80 });
+const schemaImgs = await Promise.all(images.map((src) => getImage({ src, width: 800, format: 'jpg', quality: 80 })));
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: p.name,
+  sku: p.id,
+  description: p.description,
+  category: catName,
+  image: schemaImgs.map((i) => new URL(i.src, settings.siteUrl).href),
+  brand: { '@type': 'Brand', name: settings.brandName },
+  offers: {
+    '@type': 'Offer',
+    url: pageUrl,
+    priceCurrency: 'NGN',
+    price: p.price,
+    availability: inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+    itemCondition: 'https://schema.org/NewCondition',
+    seller: { '@type': 'Organization', name: settings.brandName },
+  },
+};
+
+const noScriptMsg = `Hi Korekt, I want to order: ${p.name}, size [your size], ${naira(p.price)}. ${pageUrl}`;
+---
+<Base
+  title={`${p.name}: ${catName} for men in Lagos, ${naira(p.price)}`}
+  description={`${p.name} (${catName.toLowerCase()}), ${naira(p.price)}. ${p.description} Order on WhatsApp from Korekt Footwear, Lagos.`.slice(0, 300)}
+  image={shareImg.src}
+  ogType="product"
+  jsonLd={jsonLd}
+>
+  <nav class="crumbs container" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="/">Home</a></li>
+      <li><a href="/shop/">Shop</a></li>
+      <li><a href={`/shop/?category=${p.category}`}>{catName}</a></li>
+      <li aria-current="page">{p.name}</li>
+    </ol>
+  </nav>
+
+  <section class="pdp container">
+    <!-- Gallery: main image + thumbnails -->
+    <div class="gallery">
+      <div class="gallery-main">
+        {images.map((img, i) => (
+          <Image
+            src={img}
+            alt={`${p.name}, photo ${i + 1} of ${images.length}`}
+            widths={[400, 600, 800]}
+            sizes="(min-width: 900px) 50vw, 100vw"
+            format="webp"
+            quality={75}
+            loading={i === 0 ? 'eager' : 'lazy'}
+            fetchpriority={i === 0 ? 'high' : 'auto'}
+            data-index={i}
+            hidden={i !== 0}
+          />
+        ))}
+        <div class="badges">
+          {p.isNew && <span class="badge badge-yellow">New</span>}
+          {off && <span class="badge badge-black">-{off}%</span>}
+        </div>
+      </div>
+      {images.length > 1 && (
+        <div class="thumbs" role="group" aria-label="Choose photo">
+          {images.map((img, i) => (
+            <button type="button" class="thumb" data-index={i} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`Show photo ${i + 1}`}>
+              <Image src={img} alt="" width={120} format="webp" quality={60} loading="lazy" />
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+
+    <!-- Details + order -->
+    <div class="pdp-info">
+      <a class="pdp-cat" href={`/shop/?category=${p.category}`}>{catName}</a>
+      <h1 class="pdp-title">{p.name}</h1>
+      <p class="price pdp-price">
+        <span class="price-now">{naira(p.price)}</span>
+        {off && <s class="price-old">{naira(p.oldPrice!)}</s>}
+        {off && <span class="badge badge-black">Save {naira(p.oldPrice! - p.price)}</span>}
+      </p>
+      <p class="pdp-desc">{p.description}</p>
+
+      <form class="order" id="order-form" data-name={p.name} data-price={naira(p.price)} data-wa={settings.whatsappNumber} onsubmit="return false">
+        <fieldset class="sizes">
+          <legend>Pick your size <span class="muted">(EU)</span></legend>
+          <div class="size-grid">
+            {p.sizes.map((s) => (
+              <label class:list={['size', { 'size-out': !s.inStock }]}>
+                <input type="radio" name="size" value={s.size} disabled={!s.inStock} />
+                <span>{s.size}</span>
+                {!s.inStock && <span class="sr-only"> (out of stock)</span>}
+              </label>
+            ))}
+          </div>
+          <p class="size-help muted small">Greyed-out sizes are out of stock. Not sure of your size? <a href={whatsappLink(`Hi Korekt, I need help with my size for the ${p.name}.`)} target="_blank" rel="noopener">Ask us on WhatsApp</a>.</p>
+        </fieldset>
+
+        {inStock ? (
+          <>
+            <a class="btn btn-wa btn-lg btn-block" id="order-btn" role="link" aria-disabled="true" target="_blank" rel="noopener">
+              <Icon name="whatsapp" size={20} /> <span id="order-label">Pick a size to order</span>
+            </a>
+            <noscript>
+              <a class="btn btn-wa btn-lg btn-block" href={whatsappLink(noScriptMsg)} target="_blank" rel="noopener">Order on WhatsApp</a>
+            </noscript>
+          </>
+        ) : (
+          <a class="btn btn-black btn-lg btn-block" href={whatsappLink(`Hi Korekt, is the ${p.name} coming back in stock? ${pageUrl}`)} target="_blank" rel="noopener">
+            <Icon name="whatsapp" size={20} /> Sold out: ask about restock
+          </a>
+        )}
+      </form>
+
+      <ul class="pdp-notes">
+        <li><Icon name="check" size={18} /> Order on WhatsApp. No account needed.</li>
+        <li><Icon name="check" size={18} /> Pay by transfer, or on delivery in selected areas.</li>
+        <li><Icon name="check" size={18} /> <span>Delivery in Lagos and nationwide. <a href="/delivery/">Delivery &amp; returns</a></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHead label="You may also like" title="More korekt" highlight="picks." link={{ href: '/shop/', label: 'See all shoes' }} />
+      <div class="product-grid">
+        {related.map((r) => <ProductCard product={r} />)}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Gallery thumbnails
+  const mains = Array.from(document.querySelectorAll<HTMLImageElement>('.gallery-main img'));
+  const thumbs = Array.from(document.querySelectorAll<HTMLButtonElement>('.thumb'));
+  thumbs.forEach((t) =>
+    t.addEventListener('click', () => {
+      const i = t.dataset.index;
+      mains.forEach((m) => (m.hidden = m.dataset.index !== i));
+      thumbs.forEach((x) => x.setAttribute('aria-pressed', String(x === t)));
+    }),
+  );
+
+  // WhatsApp order button: disabled until a size is picked
+  const form = document.getElementById('order-form') as HTMLFormElement | null;
+  const btn = document.getElementById('order-btn') as HTMLAnchorElement | null;
+  const label = document.getElementById('order-label');
+  const number = form?.dataset.wa;
+  if (form && btn && label && number) {
+    form.addEventListener('change', () => {
+      const size = (form.querySelector('input[name="size"]:checked') as HTMLInputElement | null)?.value;
+      if (!size) return;
+      const link = location.origin + location.pathname;
+      const msg = `Hi Korekt, I want to order: ${form.dataset.name}, size ${size}, ${form.dataset.price}. ${link}`;
+      btn.href = `https://wa.me/${number}?text=${encodeURIComponent(msg)}`;
+      btn.removeAttribute('aria-disabled');
+      label.textContent = `Order size ${size} on WhatsApp`;
+    });
+    btn.addEventListener('click', (e) => {
+      if (btn.getAttribute('aria-disabled') === 'true') {
+        e.preventDefault();
+        form.querySelector<HTMLInputElement>('input[name="size"]:not(:disabled)')?.focus();
+      }
+    });
+  }
+</script>

@@ -1,0 +1,105 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ProductCard from '../components/ProductCard.astro';
+import Icon from '../components/Icon.astro';
+import { products, categories } from '../lib/site';
+---
+<Base
+  title="Shop men's shoes in Lagos: sneakers, slides, loafers, boots"
+  description="Browse every Korekt shoe: sneakers, slides and palms, corporate shoes and loafers, boots and sandals. Prices in naira. Pick your size and order on WhatsApp."
+>
+  <PageHero label="Shop" title="All the" highlight="korekt shoes." sub="Filter by category, sort by price or search. Tap a shoe to pick your size." />
+
+  <section class="section shop">
+    <div class="container">
+      <div class="shop-controls" id="shop-controls">
+        <div class="search">
+          <label for="shop-search" class="sr-only">Search shoes</label>
+          <Icon name="search" size={18} class="search-icon" />
+          <input id="shop-search" type="search" placeholder="Search shoes, e.g. loafer" autocomplete="off" />
+        </div>
+
+        <div class="chips" role="group" aria-label="Filter by category">
+          <button type="button" class="chip" data-cat="all" aria-pressed="true">All</button>
+          {categories.map((c) => (
+            <button type="button" class="chip" data-cat={c.slug} aria-pressed="false">{c.name}</button>
+          ))}
+        </div>
+
+        <div class="shop-bar">
+          <p class="shop-count" id="shop-count" aria-live="polite">{products.length} shoes</p>
+          <label class="sort">
+            <span>Sort</span>
+            <select id="shop-sort">
+              <option value="default">Recommended</option>
+              <option value="low">Price: low to high</option>
+              <option value="high">Price: high to low</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="product-grid" id="shop-grid">
+        {products.map((p, i) => <ProductCard product={p} eager={i < 2} />)}
+      </div>
+
+      <div class="empty" id="shop-empty" hidden>
+        <p class="h3">No shoe match your search.</p>
+        <p class="muted">Try another word or category, or ask us on WhatsApp. We fit get am for you.</p>
+        <button type="button" class="btn btn-black" id="shop-reset">Clear filters</button>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const grid = document.getElementById('shop-grid')!;
+  const cards = Array.from(grid.querySelectorAll<HTMLElement>('.card'));
+  cards.forEach((c, i) => (c.dataset.order = String(i)));
+  const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('.chip'));
+  const search = document.getElementById('shop-search') as HTMLInputElement;
+  const sort = document.getElementById('shop-sort') as HTMLSelectElement;
+  const count = document.getElementById('shop-count')!;
+  const empty = document.getElementById('shop-empty')!;
+
+  const params = new URLSearchParams(location.search);
+  let cat = params.get('category') || 'all';
+  if (!chips.some((c) => c.dataset.cat === cat)) cat = 'all';
+  search.value = params.get('q') || '';
+  sort.value = params.get('sort') || 'default';
+
+  function apply() {
+    const q = search.value.trim().toLowerCase();
+    let shown = 0;
+    for (const card of cards) {
+      const text = `${card.dataset.name} ${card.dataset.category?.replaceAll("-", " ")}`;
+      const ok = (cat === 'all' || card.dataset.category === cat) && (!q || q.split(/\s+/).every((w) => text.includes(w)));
+      card.hidden = !ok;
+      if (ok) shown++;
+    }
+    const sorted = [...cards].sort((a, b) => {
+      if (sort.value === 'low') return Number(a.dataset.price) - Number(b.dataset.price);
+      if (sort.value === 'high') return Number(b.dataset.price) - Number(a.dataset.price);
+      return Number(a.dataset.order) - Number(b.dataset.order);
+    });
+    sorted.forEach((c) => grid.appendChild(c));
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.cat === cat)));
+    count.textContent = `${shown} ${shown === 1 ? 'shoe' : 'shoes'}`;
+    empty.hidden = shown > 0;
+
+    const url = new URL(location.href);
+    cat === 'all' ? url.searchParams.delete('category') : url.searchParams.set('category', cat);
+    q ? url.searchParams.set('q', q) : url.searchParams.delete('q');
+    sort.value === 'default' ? url.searchParams.delete('sort') : url.searchParams.set('sort', sort.value);
+    history.replaceState(null, '', url);
+  }
+
+  chips.forEach((c) => c.addEventListener('click', () => { cat = c.dataset.cat!; apply(); }));
+  search.addEventListener('input', apply);
+  sort.addEventListener('change', apply);
+  document.getElementById('shop-reset')!.addEventListener('click', () => {
+    cat = 'all'; search.value = ''; sort.value = 'default'; apply(); search.focus();
+  });
+  apply();
+</script>

@@ -11,8 +11,9 @@ interface Props {
   sub?: string;          // short line under the title
   link?: { href: string; label: string };
   dark?: boolean;        // use on black sections
+  as?: "h1" | "h2";      // h1 for page banners
 }
-const { num, label, title, highlight, sub, link, dark = false } = Astro.props;
+const { num, label, title, highlight, sub, link, dark = false, as: Tag = "h2" } = Astro.props;
 ---
 <header class:list={['sh', { 'sh-dark': dark }]}>
   <div class="sh-top">
@@ -21,8 +22,8 @@ const { num, label, title, highlight, sub, link, dark = false } = Astro.props;
     <span class="sh-rule" aria-hidden="true"></span>
     {link && <a class="sh-link" href={link.href}>{link.label} <Icon name="arrow" size={16} /></a>}
   </div>
-  <h2 class="sh-title">
+  <Tag class="sh-title">
     {title}{highlight && <> <span class="sh-mark">{highlight}</span></>}
-  </h2>
+  </Tag>
   {sub && <p class="sh-sub">{sub}</p>}
 </header>
